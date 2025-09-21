@@ -1,0 +1,156 @@
+/* Fondo general con imagen de flores 🌸 */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', sans-serif;
+  height: 100vh;
+  background: url('flor.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Capa oscura con efecto glassmorphism */
+.overlay {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: popUp 1s ease forwards;
+  transform: scale(0.95);
+  transition: transform 0.5s ease-in-out, box-shadow 0.4s ease;
+}
+
+.overlay:hover {
+  transform: scale(1);
+  box-shadow: 0 15px 45px rgba(236, 64, 122, 0.3);
+}
+
+/* Animación suave al aparecer */
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Contenedor del login */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Imagen decorativa flotando con brillo */
+.login-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 5px solid #f8bbd0;
+  animation: float 4s ease-in-out infinite, pulseGlow 3s infinite alternate;
+  box-shadow: 0 0 15px rgba(236, 64, 122, 0.4);
+}
+
+/* Animación de flotación */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Glow suave */
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 8px rgba(236, 64, 122, 0.4); }
+  to { box-shadow: 0 0 18px rgba(236, 64, 122, 0.7); }
+}
+
+h2 {
+  color: #c2185b;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(236, 64, 122, 0.2);
+}
+
+/* Input con efecto dinámico */
+#login-input {
+  padding: 12px 16px;
+  width: 80%;
+  border: 2px solid #f8bbd0;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  background-color: #fff0f5;
+  transition: 0.3s ease;
+}
+
+#login-input:focus {
+  border-color: #ec407a;
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 0 0 12px #f48fb1;
+}
+
+/* Botón con gradiente y efecto brillo */
+button {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #ec407a, #d81b60);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 15px rgba(216, 27, 96, 0.6);
+}
+
+/* Brillo en el botón */
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-25deg);
+}
+
+button:hover::after {
+  animation: shimmer 0.8s forwards;
+}
+
+@keyframes shimmer {
+  100% { left: 125%; }
+}
+
+#step-text {
+  color: #6a1b9a;
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+#error-msg {
+  color: #e53935;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}

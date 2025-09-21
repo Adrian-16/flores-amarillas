@@ -1,0 +1,94 @@
+/* --- Estilos generales --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+/* 🔽 Fondo dinámico con imagen */
+body {
+  background: url("flores amarillas.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Capa semitransparente que suaviza el fondo */
+.overlay {
+  background: rgba(255, 255, 255, 0.4); /* cristal suave */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px); /* efecto vidrio */
+}
+
+/* 🔽 Recuadro dinámico para que el texto resalte */
+.container {
+  text-align: center;
+  padding: 40px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.65); /* fondo translúcido */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  /* Animación flotante */
+  animation: floatBox 6s infinite alternate ease-in-out;
+}
+
+@keyframes floatBox {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: #5a3e1b; /* marrón suave para contraste */
+}
+
+/* Animación suave de entrada */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Texto flotante */
+.floating-text {
+  font-size: 1.4em;
+  color: #a16207; /* dorado opaco */
+  margin-bottom: 30px;
+  animation: float 6s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Botón dinámico */
+button {
+  padding: 15px 40px;
+  font-size: 1.1em;
+  background: linear-gradient(90deg, #fbbf24, #f472b6);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+}

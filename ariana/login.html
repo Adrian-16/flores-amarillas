@@ -1,0 +1,32 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login 🌼</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="overlay">
+    <div class="login-container fade-in">
+      <!-- 🔽 Imagen decorativa -->
+      <img src="gira.jpeg" alt="Decoración" class="login-img">
+
+      <h2>Inicia sesión en tu Jardín 🌸</h2>
+
+      <!-- 🔽 Paso de login -->
+      <div id="login-step">
+        <p id="step-text">Ingresa tu <strong>año</strong> de nacimiento:</p>
+        <input type="number" id="login-input" placeholder="Ej: 2000">
+        <!-- ✅ Cambié el texto del botón para que sea "Iniciar sesión" -->
+        <button onclick="nextStep()">Iniciar sesión</button>
+      </div>
+
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- 🔽 Script del login -->
+  <script src="login.js"></script>
+</body>
+</html>
